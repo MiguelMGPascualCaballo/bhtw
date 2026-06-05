@@ -224,7 +224,7 @@ def gersh_smallest_eig(M):
             val -= M[jj, kk].abs()
         vals[jj] = val.real()
         
-    return min(vals)
+    return _ball_min(vals)
 
 
 # In[ ]:
@@ -258,7 +258,18 @@ def gersh_gap_one_two(M):
             val -= M[jj, kk].abs()
         vals2[jj] = val.real()
 
-    return val1, min(vals2)
+    return val1, _ball_min(vals2)
+
+
+# In[ ]:
+
+
+def _ball_min(xs):
+    """Helper function to compute the minimum of a list of balls"""
+    m = xs[0]
+    for x in xs[1:]:
+        m = m.min(x)
+    return m
 
 
 # In[ ]:

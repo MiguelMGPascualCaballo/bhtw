@@ -300,6 +300,7 @@ def enclose_roots(): # (Lemma C.3)
     #######################################
     # Construct the polynomial P associated to the traveling wave
     rk = len(coeffs) # N
+    assert rk == len(roots)
     polynom = palipoly_coeffs_constructor(speed, coeffs)
 
     #######################################
@@ -782,7 +783,7 @@ def kappa3(): # (Lemma 5.27)
 
     #######################################
     # Compute the upper multiplicative bound
-    ## C = e^(2 |Re(laap)| int_0^pi beta(y)^2 dy) 
+    ## C = e^(2 |Re(laap)| int_0^pi beta(y) dy) 
     C = (TWO * laap.real().abs() * int_0pi_be).exp()
 
     #######################################
@@ -838,7 +839,7 @@ def kappa4(): # (Lemma 5.28)
 
     #######################################
     # Compute the upper multiplicative bound
-    ## C = e^(2 |Re(laap)| int_0^pi beta(y)^2 dy) 
+    ## C = e^(2 |Re(laap)| int_0^pi beta(y) dy) 
     C = (TWO * laap.real().abs() * int_0pi_besq).exp()
 
     #######################################
@@ -966,8 +967,8 @@ def hk_norm_stab_H1sq(): # (Lemma 5.31)
     ode_bounds0 = load_data.ode_stab_sing_bounds()
     
     JL2L2sq  = BOUNDS['kappa3']
-    JL2H1psq = BOUNDS['J1p']
-    JL2H1msq = BOUNDS['J1m']
+    JL2H1psq = BOUNDS['J1p']**2
+    JL2H1msq = BOUNDS['J1m']**2
     hkL2psq_save = BOUNDS['hkL2p']
     hkL2msq_save = BOUNDS['hkL2m']
     hkH1psq_save = BOUNDS['hkH1p']
@@ -1674,12 +1675,12 @@ def substituting_estimates():
     Cm = L2_mm + L2_0m / vthem
 
     L_inv_save = BOUNDS['Lstab_inv']
-    L_inv_comp = (C0 + max(Cp, Cm))**half
+    L_inv_comp = (C0 + Cp.max(Cm))**half
     assert verify.o(L_inv_comp)
     add_check(L_inv_comp < L_inv_save, f"L_inv_stab norm not valid: {L_inv_comp} not less than {L_inv_save}") 
 
     #######################################
-    # --- Lemmas 3.12-3.14 ---
+    # --- HARD LEMMAS ---
     Linv_bound  = BOUNDS['Lstab_inv']
     prod_Jfv_u1 = BOUNDS['Jfvu1']
     fvap_L2_sq  = BOUNDS['fvap_stab_L2_sq']

@@ -183,8 +183,8 @@ def _new_aff_values_comp(last_val, hom_values, aff_values, rr):
     
 
 def interval_from_J(J, len_dom=LEN_DOM, left_dom=LEFT_DOM):
-    N, n = J
-    len_J = len_dom / (2 ** RBF(N))
+    j, n = J
+    len_J = len_dom / (2 ** RBF(j))
     bb = left_dom + len_J * RBF(n)
     aa = bb - len_J
     x0 = (aa + bb) * ONE_DIV_2
@@ -278,18 +278,37 @@ def _split_blocks_by_domain(blocks):
     pos = deque()
     neg = deque()
 
+    _check_J_blocks_cover_domain(blocks)
+
     # you used pop() from a list; we can emulate by iterating reversed
     while blocks:
         blk = blocks.pop()
         J, _ = blk
         _, _, x0, _ = interval_from_J(J)
-        if x0.mid() >= 0:
+        if _is_blk_pos(J):
             pos.appendleft(blk)
         else:
             neg.append(blk)
 
     return pos, neg
 
+def _check_J_blocks_cover_domain(blocks):
+    Js = [J for J, _ in blocks]
+    M = max(j for j, n in Js)
+
+    intervals = sorted(
+        ((n - 1) * 2**(M - j), n * 2**(M - j))
+        for j, n in Js
+    )
+
+    assert intervals[0][0] == 0
+    assert intervals[-1][1] == 2**M
+    assert all(b == c for (_, b), (c, _) in zip(intervals, intervals[1:]))
+
+def _is_blk_pos(J):
+    j, n = J
+    return 2**(j-1) < n
+        
 
 # Construct solutions (generic)
 def _const_sols_0_x(blocks_deque, len_coeffs, sign):

@@ -199,7 +199,7 @@ def beta_sq_func_constructor(speed, coeffs, order):
 def betamod_laap_sq_func_constructor(speed, coeffs, laap, the, order):
     """
     Constructs the pair (f_+, f_-) where
-        f_±(x) = |(i ± la)*beta(x) - i*the|^2,
+        f_±(x) = |(i ± la)*beta(x) -± i*the|^2,
     with beta(x) = 1/(speed + w(x)). Returns two Functions_1D objects.
     """
     ww = FourierRealSeries(speed, coeffs)
