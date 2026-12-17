@@ -1,11 +1,11 @@
 # Section 2
 resi_exis_L2|     |8.00338e-14|  |upper|  Upper bound on the H0odd norm of the traveling wave residual (see Lemma 2.3)
 Lexis_inv|        |31332.8|      |upper|  Upper bound on the H0odd -> H1even norm of the Lexis inverse operator (see Proposition 2.2)
-rad_exis|         |2.50805e-9|   |upper|  Upper bound on the ball radius in the fixed point argument that proves traveling wave existence (see Proposition 2.5)
-lip_exis|         |3e-4|         |upper|  Upper bound on the lipschitz constant of Texis (see proof of Proposition 2.5)
+rad_exis|         |2.50819e-9|   |upper|  Upper bound on the ball radius in the fixed point argument that proves traveling wave existence (see Proposition 2.5)
+lip_exis|         |5e-4|         |upper|  Upper bound on the lipschitz constant of Texis (see proof of Proposition 2.5)
 
 # Section 3.1
-Dthe_op|          |6.78140e-9|   |upper|  Upper bound on the H1 -> L2 norm of Lv - Lvap operators (see Corollary 3.9)
+Dthe_op|          |6.78178e-9|   |upper|  Upper bound on the H1 -> L2 norm of Lv - Lvap operators (see Corollary 3.9)
 fvap_stab_L2_sq|  |5.26963e-1|   |upper|  Upper bound on the squared L2 norm of the approximated eigenvector (see Lemma 3.10)
 fvap_stab_H1_sq|  |4.54832|      |upper|  Upper bound on the squared H1 norm of the approximated eigenvector (see Lemma 3.10)
 resi_stab_L2_sq|  |1.60881e-20|  |upper|  Upper bound on the L2 norm of the eigenvector residual (see Lemma 3.10)

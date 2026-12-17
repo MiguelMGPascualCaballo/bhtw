@@ -1544,7 +1544,7 @@ def substituting_estimates():
     rad_exis = BOUNDS['rad_exis']
     ell_exis = BOUNDS['lip_exis']
     
-    qua = (2*zet2)**half
+    qua = 2 * zet2**half
     lin = BOUNDS['Lexis_inv']
     aff = BOUNDS['resi_exis_L2']
     
